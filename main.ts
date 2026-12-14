@@ -828,6 +828,9 @@ function main(): void {
   drawLoafAndHands();
   drawFlourAndMagic();
   const png = encodePng(downsample());
+  if (png.length > 1024 * 1024) {
+    throw new Error(`entry.png is ${png.length} bytes; the gate allows at most 1 MiB`);
+  }
   const outDir =
     process.env.OUTPUT_DIR ?? process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
   mkdirSync(outDir, { recursive: true });
